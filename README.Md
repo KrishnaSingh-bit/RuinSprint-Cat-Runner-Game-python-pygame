@@ -20,7 +20,7 @@ You play as a fast-moving cat running through mysterious **ancient underwater ru
 
 >  `RuinSprint`
 
-![Alt Text](menu.gif)
+![Alt Text](assets/menu.gif)
 
 ---
 
@@ -59,14 +59,15 @@ python RuinSprint.py
 ## 📂 Project Structure
 
 ```diff
- ├── 📂 Buttons                # UI elements (Play, Exit, etc.)
- ├── 📂 audio                  # Sound effects & background music 
- ├── 📂 background             # Game backgrounds & ground assets 
- ├── 📂 font                   # Game font file
- ├── 📂 sprites                # Player & enemy animations  
- ├── controls.png               
- ├── menu.gif
- ├── gameplay.gif
+ ├── 📂 assets
+ |    ├── 📂 Buttons                # UI elements (Play, Exit, etc.)
+ |    ├── 📂 audio                  # Sound effects & background music 
+ |    ├── 📂 background             # Game backgrounds & ground assets 
+ |    ├── 📂 font                   # Game font file
+ |    ├── 📂 sprites                # Player & enemy animations  
+ |    ├── controls.png               
+ |    ├── menu.gif
+ |    ├── gameplay.gif
 +├── RuinSprint                    # Run application
  └── README.md                     # This file
 ```
@@ -83,7 +84,7 @@ python RuinSprint.py
 ## 🎮 Gameplay Preview
 
 
-![Alt Text](gameplay.gif)
+![Alt Text](assets/gameplay.gif)
 
 ---
 
