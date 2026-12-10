@@ -67,20 +67,16 @@ class AnimatedSprite:
              self.hitbox = pygame.Rect(0, 0, 100, 130)
              self.hitbox.center = self.rect.center
              self.rect.bottom = 510
-             
-
-             
-
     def draw(self, surface):
         surface.blit(self.image, self.rect)
 
 pygame.init()
 Display = pygame.display.set_mode((1400,600), pygame.RESIZABLE)
-pygame.display.set_caption("Krishna")
+pygame.display.set_caption("RuinSprint")
 clock = pygame.time.Clock()
 
 def Score_counter(CTime,x,y):
-    Font = pygame.font.Font("font/Minecraft.ttf", 50)
+    Font = pygame.font.Font("assets/font/Minecraft.ttf", 50)
     Score = Font.render(f"Score: {CTime}", False, "Grey")
     RScore = Score.get_rect(topleft = (x,y))  
     Display.blit(Score,RScore)
@@ -134,66 +130,66 @@ class Button():
 
 # Sound
 
-JumpSound = pygame.mixer.Sound("audio/jump.mp3")
+JumpSound = pygame.mixer.Sound("assets/audio/jump.mp3")
 JumpSound.set_volume(0.5)
-GameOver = pygame.mixer.Sound("audio/gameover.mp3")
+GameOver = pygame.mixer.Sound("assets/audio/gameover.mp3")
 GameOver.set_volume(0.5)
-Dash = pygame.mixer.Sound("audio/dash.wav")
+Dash = pygame.mixer.Sound("assets/audio/dash.wav")
 Dash.set_volume(0.6)
-Score50 = pygame.mixer.Sound("audio/score50.wav")
+Score50 = pygame.mixer.Sound("assets/audio/score50.wav")
 Score50.set_volume(0.5)
-BGM = pygame.mixer.Sound("audio/bgm.mp3")
+BGM = pygame.mixer.Sound("assets/audio/bgm.mp3")
 BGM.set_volume(0.5)
 BGM.play(loops = -1)
 
 
 #Buttons
 
-P1 = pygame.image.load("Buttons/PlayButton.png").convert_alpha()
-P2 = pygame.image.load("Buttons/RestartButton.png").convert_alpha()
+P1 = pygame.image.load("assets/Buttons/PlayButton.png").convert_alpha()
+P2 = pygame.image.load("assets/Buttons/RestartButton.png").convert_alpha()
 Play = Button(P1, P2, 700,260,(75,75))
 
-E1 = pygame.image.load("Buttons/CancelButton.png").convert_alpha()
-E2 = pygame.image.load("Buttons/ExitButton.png").convert_alpha()
+E1 = pygame.image.load("assets/Buttons/CancelButton.png").convert_alpha()
+E2 = pygame.image.load("assets/Buttons/ExitButton.png").convert_alpha()
 Exit = Button(E1, E2, 1360,40)
 
-M1 = pygame.image.load("Buttons/MuteButton.png").convert_alpha()
-M2 = pygame.image.load("Buttons/UnMuteButton.png").convert_alpha()
+M1 = pygame.image.load("assets/Buttons/MuteButton.png").convert_alpha()
+M2 = pygame.image.load("assets/Buttons/UnMuteButton.png").convert_alpha()
 MusicB = Button(M1, M2, 1360,100)
 
 #Titles
 
-Font = pygame.font.Font("font/Minecraft.ttf", 100)
+Font = pygame.font.Font("assets/font/Minecraft.ttf", 100)
 Game_Title = Font.render("RuinSprint", False, "White")
 GName = Game_Title.get_rect(center = (700,100))  
 
-Font = pygame.font.Font("font/Minecraft.ttf", 50)
+Font = pygame.font.Font("assets/font/Minecraft.ttf", 50)
 KRI = Font.render("By Krishna Singh", False, "#336600")
 SHNA = KRI.get_rect(center = (700,700))
 
-Font2 = pygame.font.Font("font/Minecraft.ttf", 30)
+Font2 = pygame.font.Font("assets/font/Minecraft.ttf", 30)
 ins1 = Font2.render("Press Space to Start!!", False, "White")
 I1 = ins1.get_rect(center = (700,330))
 
-Background = pygame.image.load("background/background_exp3.png").convert()
+Background = pygame.image.load("assets/background/background_exp3.png").convert()
 bg_width = Background.get_width()
 BG_move = 0
 
-Ground = pygame.image.load("background/ground_nobg.png").convert_alpha()
+Ground = pygame.image.load("assets/background/ground_nobg.png").convert_alpha()
 Ground_move = 0
 
-CTRL1 = pygame.image.load("controls.png").convert_alpha()
+CTRL1 = pygame.image.load("assets/controls.png").convert_alpha()
 Control_img = pygame.transform.scale_by(CTRL1, 0.1)
 
 #Enemy
 
-Enemy1 = pygame.image.load("sprites/_Roll.png").convert_alpha()
-Enemy2 = pygame.image.load("sprites/_Run.png").convert_alpha()
-Enemy3 = pygame.image.load("sprites/eagle-attack.png").convert_alpha() 
-Enemy4 = pygame.image.load("sprites/DWALK.png").convert_alpha() 
-Enemy5 = pygame.image.load("sprites/DLEV.png").convert_alpha() 
-Enemy6 = pygame.image.load("sprites/DGWALK.png").convert_alpha() 
-Enemy7 = pygame.image.load("sprites/EGWALK.png").convert_alpha() 
+Enemy1 = pygame.image.load("assets/sprites/_Roll.png").convert_alpha()
+Enemy2 = pygame.image.load("assets/sprites/_Run.png").convert_alpha()
+Enemy3 = pygame.image.load("assets/sprites/eagle-attack.png").convert_alpha() 
+Enemy4 = pygame.image.load("assets/sprites/DWALK.png").convert_alpha() 
+Enemy5 = pygame.image.load("assets/sprites/DLEV.png").convert_alpha() 
+Enemy6 = pygame.image.load("assets/sprites/DGWALK.png").convert_alpha() 
+Enemy7 = pygame.image.load("assets/sprites/EGWALK.png").convert_alpha() 
 
 Enemy = AnimatedSprite(1600,180)
 Enemy.add_animation("ERoll",Animator(Enemy1,12, scale = 4, flip = True, speed = 8))
@@ -208,9 +204,9 @@ Enemy_List = ["ERoll","ERUN","EDASH","DWALK","DLEV","DGWALK","EGWALK"]
 
 #player
 
-run_sheet = pygame.image.load("sprites/RUN.png").convert_alpha()
-jump_sheet = pygame.image.load("sprites/JUMP.png").convert_alpha()
-idle_sheet = pygame.image.load("sprites/IDLE.png").convert_alpha()
+run_sheet = pygame.image.load("assets/sprites/RUN.png").convert_alpha()
+jump_sheet = pygame.image.load("assets/sprites/JUMP.png").convert_alpha()
+idle_sheet = pygame.image.load("assets/sprites/IDLE.png").convert_alpha()
 
 player = AnimatedSprite(150, 400)
 
@@ -218,40 +214,45 @@ player.add_animation("RUN", Animator(run_sheet, 8, scale=3, flip=True, speed=8))
 player.add_animation("JUMP", Animator(jump_sheet, 3, scale=3, flip=True, speed=2))
 player.add_animation("IDLE", Animator(idle_sheet, 8, scale=6, flip=True, speed=3))
 
+#Logo
+logo = pygame.image.load("assets/LS/Klogo.png").convert_alpha()
+logo = pygame.transform.scale(logo, (1595//2, 350//2))
+
 Gravity = 0
 ActiveGame = False
 dt = 0
 start_time = 0
 Final_score = 0
+dura = pygame.time.get_ticks()
 
 while True:
     dt = clock.tick(60)
-    
+    loading = pygame.time.get_ticks() - dura < 3000
 
     #EVENTS 
     for i in pygame.event.get():
         if i.type == pygame.QUIT:
             pygame.quit()
             exit()
+        if not loading:
+            if i.type == pygame.KEYDOWN:
+                if (i.key == pygame.K_SPACE or i.key == pygame.K_UP or i.key == pygame.K_w)and player.rect.bottom > 500:
+                    JumpSound.play()
+                    Gravity = -20  
+                    if not ActiveGame:
+                        start_time = pygame.time.get_ticks()
+                        ActiveGame = True   
 
-        if i.type == pygame.KEYDOWN:
-            if (i.key == pygame.K_SPACE or i.key == pygame.K_UP or i.key == pygame.K_w)and player.rect.bottom > 500:
-                JumpSound.play()
-                Gravity = -20  
-                if not ActiveGame:
-                     start_time = pygame.time.get_ticks()
-                     ActiveGame = True   
+                if i.key == pygame.K_m or i.key == pygame.K_DOWN or i.key == pygame.K_s:
+                    Dash.play()
+                    Gravity += 40
 
-            if i.key == pygame.K_m or i.key == pygame.K_DOWN or i.key == pygame.K_s:
-                Dash.play()
-                Gravity += 40
-
-        if i.type == pygame.MOUSEBUTTONDOWN:
-             Play.playGame(pygame.mouse.get_pos())
-             Exit.exitGame(pygame.mouse.get_pos())
-             MusicB.StopMusic(pygame.mouse.get_pos())
-             
-             
+            if i.type == pygame.MOUSEBUTTONDOWN:
+                Play.playGame(pygame.mouse.get_pos())
+                Exit.exitGame(pygame.mouse.get_pos())
+                MusicB.StopMusic(pygame.mouse.get_pos())
+                
+                
         mouse_pos = pygame.mouse.get_pos()
 
     #DRAW
@@ -358,4 +359,31 @@ while True:
     Display.blit(Ground,(Ground_move,100))
 
 
+    # Loading screen
+    elapsed = pygame.time.get_ticks() - dura
+    if elapsed < 3000:
+        Display.fill((125, 42, 225))
+        alpha = 255
+
+        if elapsed < 500:
+            alpha = int((elapsed / 500) * 255)
+
+        elif elapsed > 2500:
+            alpha = int(((3000 - elapsed) / 500) * 255)
+
+        # Logo
+        logo.set_alpha(alpha)
+
+        Display.blit(logo,logo.get_rect(center=(700, 250)))
+
+        # Animated loading dots
+        dots = (elapsed // 400) % 4
+
+        font = pygame.font.Font("assets/font/Minecraft.ttf", 40)
+        text = font.render("Loading" + "." * dots, True, (255, 255, 255))
+        text.set_alpha(alpha)
+        Display.blit(text,text.get_rect(center=(700, 380)))
+
     pygame.display.update()
+
+    

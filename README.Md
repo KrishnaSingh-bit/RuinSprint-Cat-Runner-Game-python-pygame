@@ -42,7 +42,7 @@ You play as a fast-moving cat running through mysterious **ancient underwater ru
 | Key | Action |
 |-----|--------|
 | Space / W / ↑ | Jump / Start Game |
-| S / M / ↓  | Plunge |
+| S / M / ↓  | Dash |
 | Mouse Click | Menu Interaction |
 
 ---
@@ -98,5 +98,4 @@ All animations, physics, and collisions are manually implemented
 Created as a learning project for game development with Pygame
 
 ###  ⚡ "Run fast. Survive longer. Escape the ruins."
-
 ---
